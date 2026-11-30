@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard Test</title>
+</head>
+<body>
+
+<h1>Leaderboard Test</h1>
+
+<h2>Manual Testing</h2>
+
+<input id="size" placeholder="Enter the size of the leaderboard"  />
+<input type="button" value="Test" onClick="testManual()" />
+
+<p>You requested a leaderboard of size <span id="sizeRequested">X</span> and got actual leaderboard of size <span id="sizeReceived">Y</span></p>
+
+<p>Test Result: <span id="testResult">Pending</span></p>
+
+<ol id="leaderboardItems">
+
+</ol>
+
+<hr/>
+
+<h2>Automated testing</h2>
+
+<input type="button" value="Run Auto Tests" onClick="testAuto()" />
+
+<br/>
+
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input (size)</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+
+<script>
+
+    const sizeElement = document.getElementById('size');
+    const sizeRequestedElement = document.getElementById('sizeRequested');
+    const sizeReceivedElement = document.getElementById('sizeReceived');
+    const leaderboardItemsElement = document.getElementById('leaderboardItems');
+    const testResultElement = document.getElementById('testResult');
+
+    function testManual() {
+
+        leaderboardItemsElement.innerHTML = '';
+
+        //Get the size parameter from the input:
+        let size = sizeElement.value;
+        sizeRequestedElement.innerHTML = size;
+
+        const url = `https://codecyprus.org/th/test-api/leaderboard?size=${size}`;
+
+        fetch(url)
+            .then(value => value.json())
+            .then(data => {
+
+                if (data.status === 'OK') {
+                    sizeReceivedElement.innerHTML = data.numOfPlayers;
+
+                    for (let i = 0; i < data.leaderboard.length; i++) {
+                        leaderboardItemsElement.innerHTML += `<li>${data.leaderboard[i].player} - ${data.leaderboard[i].score}</li>`;
+                    }
+
+                    let success = size == data.numOfPlayers;
+
+                    testResultElement.innerHTML = success ? "✅" : "❌";
+
+                }
+                else {
+                    alert("ERROR");
+                }
+
+            });
+
+    }
+
+    async function testAuto() {
+        document.getElementById("test-results-table").innerHTML = "<tr>\n" +
+            "        <th>Input (size)</th>\n" +
+            "        <th>Expected</th>\n" +
+            "        <th>Computed/Actual</th>\n" +
+            "        <th>Passed</th>\n" +
+            "    </tr>";
+
+        let html = "";
+
+        for (i in testPairs) {
+            let pair = testPairs[i];
+            let computed = await testLeaderboard(pair.size);
+            let success = computed === pair.expected;
+            html +=
+                "<tr>\n" +
+                "    <td>" + pair.size + "</td>" +
+                "    <td>" + pair.expected + "</td>" +
+                "    <td>" + computed + "</td>" +
+                "    <td><img src='" + (success ? 'images/correct.png' : 'images/wrong.png') + "' alt='Success or failed icon'/>" +
+                "</td>";
+        }
+
+        document.getElementById("test-results-table").innerHTML += html;
+
+    }
+
+    let testPairs = [
+        { size: 5, expected: 5 },
+        { size: 0, expected: 0 },
+        { size: 42, expected: 42 },
+        { size: -1, expected: 0 },
+        { size: "hello", expected: 0 },
+        { size: undefined, expected: 0 }
+    ];
+
+    async function testLeaderboard(size) {
+        const url = `https://codecyprus.org/th/test-api/leaderboard?size=${size}`;
+        let response = await fetch(url);
+        let data = await response.json();
+        return data.numOfPlayers;
+    }
+
+
+
+</script>
+
+
+</body>
+</html>
