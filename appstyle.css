@@ -116,6 +116,7 @@ h3 {
 }
 .hunt-list-inner {
     margin-top: 20px;
+    text-align: center;
 }
 .hunts li button{
     border: 2px solid var(--gray);
@@ -139,6 +140,7 @@ h3 {
 .hunts {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 10px;
     margin-top: 20px;
 }
@@ -183,7 +185,7 @@ h3 {
     max-width: 300px;
 }
 
-.player-name, .player-email {
+.player-name, .player-email{
     background: var(--white);
     border: 3px solid var(--main);
     color: var(--dark);
@@ -195,7 +197,7 @@ h3 {
     transition: 0.2s;
 }
 
-.player-name:focus, .player-email:focus {
+.player-name:focus, .player-email:focus{
     border: 3px solid var(--dark);
 }
 

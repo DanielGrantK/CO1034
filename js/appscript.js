@@ -50,20 +50,41 @@ function getChallenges() {
 
                 //create line in the list
                 let listItem = document.createElement("li");
+                listItem.style.listStyleType = 'none';
+
+                let startTime = treasureHuntsArray[i].startsOn;
+                let timeNow = Date.now();
+                let startsLater = false;
+
+                if (startTime > timeNow) {
+                    startsLater = true;
+                }
 
                 //create the button in the list to select the treasure hunt
                 let listButton = document.createElement("button");
-                listButton.textContent = treasureHuntsArray[i].name;
+                listButton.innerHTML = `
+                <h2>${treasureHuntsArray[i].name}</h2>
+                <small>${treasureHuntsArray[i].description}</small>`;
+
+
+
                 let treasureHuntID = treasureHuntsArray[i].uuid;
 
-                //select the treasure hunt and then open the form
-                listButton.addEventListener("click", () => {
-                    document.getElementById("hunt-start").style.display = "block";
-                    document.getElementById("hunt-list").style.display = "none";
-                    document.getElementById("refresh").style.display = "none";
+                if (startsLater) {
+                    listButton.addEventListener("click", () => {
+                       alert(`The selected treasure hunt is now active right now. Please try again later.`)
+                    });
+                }
+                else {
+                    //select the treasure hunt and then open the form
+                    listButton.addEventListener("click", () => {
+                        document.getElementById("hunt-start").style.display = "block";
+                        document.getElementById("hunt-list").style.display = "none";
+                        document.getElementById("refresh").style.display = "none";
 
-                    selectedChallengeID = treasureHuntID;
-                })
+                        selectedChallengeID = treasureHuntID;
+                    });
+                }
 
                 listItem.appendChild(listButton);
                 challengesList.appendChild(listItem);
