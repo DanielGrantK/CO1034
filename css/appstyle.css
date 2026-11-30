@@ -264,7 +264,7 @@ h3 {
     background: var(--main);
     color: var(--white);
     display: inline-block;
-    padding: 50px 200px;
+    padding: 50px 50px;
     text-decoration: none; /*To remove underlining of links*/
     font-size: 40px;
     font-weight: 1000;
@@ -281,7 +281,7 @@ h3 {
     background: var(--dark);
     color: var(--white);
     display: inline-block;
-    padding: 50px 200px;
+    padding: 50px 50px;
     text-decoration: none; /*To remove underlining of links*/
     font-size: 40px;
     font-weight: 1000;
