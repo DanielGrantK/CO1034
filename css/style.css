@@ -24,9 +24,9 @@ body {
 }
 
 .container { 
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
+    width: 90%; /*5% on left and right */
+    max-width: 1100px; /*to make it work on most monitors*/
+    margin: 0 auto; /*devides space on the left and right evenly*/
 }
 
 /*========= BUTTONS  =========*/
@@ -104,11 +104,11 @@ body {
     color: var(--main);
 }
 
-/*======== FIRST BLOCK ========*/
+/*======= FIRST BLOCK =======*/
 
 .first-block {
     background: var(--light);
-    padding: 90px 0; /*"0" is forcing it not to make extra space from left and right*/
+    padding: 90px 0; /* "0" is here forcing it not to make extra space from left and right*/
 }
 
 .first-block-inner {
@@ -140,10 +140,10 @@ body {
     flex-wrap: wrap;
 }
 
-.mockup {/*Block for names*/
+.mockup { /*Block for names*/
     margin-left: auto; /*to push it from left to right (takes all space from left)*/
     background: var(--white);
-    width: 340px; 
+    width: 340px;
     padding: 20px;
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
@@ -162,12 +162,12 @@ body {
 .dev-name {
     padding: 12px 15px;
     margin-bottom: 10px;
-    background: #f6f6f8;
+    background:#f6f6f8;
     border-radius: 8px;
     border-left: 4px solid var(--main);
 }
 
-/*======== STATS BAND ==========*/
+/*======== STATS BAND ========*/
 
 .band {
     background: var(--main-dark);
@@ -186,7 +186,7 @@ body {
     font-size: 2rem;
 }
 
-/*========= FEATURES =========*/
+/*======== FEATURES ========*/
 
 h2 {
     font-size: 2rem;
@@ -223,4 +223,42 @@ h2 {
 
 .card p {
     color: var(--gray);
+}
+
+/*======== PHONES ========*/
+@media (max-width: 768px) {
+
+    .header-links {
+        display: none;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo img {
+        height: 40px;
+    }
+
+    .first-block {
+        padding: 50px 0;
+    }
+
+    .first-block-inner,
+    .cards {
+        flex-direction: column;
+    }
+
+    .first-block h1 {
+        font-size: 2.4rem;
+    }
+
+    .mockup {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .stats strong {
+        font-size: 1.6rem;
+    }
 }
