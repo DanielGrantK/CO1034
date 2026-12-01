@@ -39,6 +39,10 @@ let requiresLocation = false;
 
 let treasureHuntAnswer = "";
 
+//location
+let longitude = 0;
+let latitude = 0;
+
 function getChallenges() {
     fetch("https://codecyprus.org/th/api/list")
         .then(response => response.json()) //Parse JSON text to JavaScript object
@@ -117,6 +121,7 @@ async function startChallenge(selectedChallengeID) {
             session = treasureHuntGame.session;
             numOfQuestions = treasureHuntGame.numOfQuestions;
 
+            locationUpdate();
             await getQuestion();
         }
         else {
@@ -190,7 +195,7 @@ async function getQuestion() {
             }
 
             if (requiresLocation === true) {
-                //location
+                getLocation();
             }
 
         }
@@ -268,10 +273,11 @@ async function getAnswer() {
 
             if (treasureHuntAnswer.correct === true) {
                 //correct answer
+                window.alert("Correct!");
             }
             else {
-                window.alert("The answer is wrong");
                 //wrong answer
+                window.alert("The answer is wrong");
             }
 
             await getQuestion();
@@ -343,6 +349,48 @@ async function getScore() {
     catch (error) {
         console.log("Error: ", error);
     }
+}
+
+function getLocation() {
+
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+    }
+    else {
+        console.log("Geolocation is not supported");
+        alert("Geolocation is not supported by your browser.");
+    }
+}
+
+async function showPosition(position) {
+
+    latitude = position.coords.latitude;
+    longitude = position.coords.longitude;
+
+    let url_location = "https://codecyprus.org/th/api/location?session=" + session +
+        "&latitude=" + latitude + "&longitude=" + longitude;
+
+    try {
+        const response = await fetch(url_location);
+        const treasureHuntLocation = await response.json();
+
+        if (treasureHuntLocation.status === "OK") {
+            console.log("location updated");
+        }
+        else {
+            console.log("Error: ", treasureHuntLocation.errorMessages);
+        }
+    }
+    catch (error) {
+        console.log("Error: ", error);
+    }
+}
+
+function locationUpdate() {
+    getLocation();
+
+    //update the location every 2 minutes
+    setInterval(getLocation, 120000);
 }
 
 
