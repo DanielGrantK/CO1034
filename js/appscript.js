@@ -99,7 +99,6 @@ let startForm = document.getElementById("start-form");
 startForm.addEventListener("submit", (e) => {
     e.preventDefault();
     playerName = document.getElementById("player_name").value;
-    // playerEmail = document.getElementById("player_email").value;
 
     startChallenge(selectedChallengeID);
 })

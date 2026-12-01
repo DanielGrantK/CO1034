@@ -185,7 +185,7 @@ h3 {
     max-width: 300px;
 }
 
-.player-name /*, .player-email */{
+.player-name {
     background: var(--white);
     border: 3px solid var(--main);
     color: var(--dark);
@@ -197,11 +197,11 @@ h3 {
     transition: 0.2s;
 }
 
-.player-name:focus/*, .player-email:focus */{
+.player-name:focus {
     border: 3px solid var(--dark);
 }
 
-.player-name::placeholder/*, .player-email::placeholder*/ {
+.player-name::placeholder {
     color: var(--gray);
     font-size: 15px;
     font-weight: 600;
