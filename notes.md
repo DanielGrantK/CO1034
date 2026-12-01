@@ -45,3 +45,14 @@ Daniel completed most of index.html (the landing page).
 Anastasija started the layout of app.html, working on the visual part.
 <=======================================================>
 <=======================================================>
+
+<======= Meeting 30/11 Monday =======>
+
+On 30/11 we reviewed the progress of the project along with getting Dr. Kasenides feedback.
+
+Nayia added links for the social media, fixed treasure hunt list and made adjustments to not let users start the treasure hunt that starts in  the future. She also did the beginning of testing
+
+
+
+<=======================================================>
+<=======================================================>

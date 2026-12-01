@@ -14,7 +14,7 @@ document.getElementById("error-ok").addEventListener("click", () => {
 //variables for the START
 let appName = "Lynx_Trail";
 let playerName = "";
-let playerEmail = "";
+// let playerEmail = "";
 
 //variables for the game
 let treasureHuntsArray = [];
@@ -50,20 +50,41 @@ function getChallenges() {
 
                 //create line in the list
                 let listItem = document.createElement("li");
+                listItem.style.listStyleType = 'none';
+
+
+                let startTime = treasureHuntsArray[i].startsOn;
+                let timeNow = Date.now();
+                let startsLater = false;
+
+                if (startTime > timeNow) {
+                    startsLater = true;
+                }
 
                 //create the button in the list to select the treasure hunt
                 let listButton = document.createElement("button");
-                listButton.textContent = treasureHuntsArray[i].name;
-                let treasureHuntID = treasureHuntsArray[i].uuid;
+                listButton.innerHTML = `
+                <h2>${treasureHuntsArray[i].name}</h2>
+                <small>${treasureHuntsArray[i].description}</small>`;
 
                 //select the treasure hunt and then open the form
-                listButton.addEventListener("click", () => {
-                    document.getElementById("hunt-start").style.display = "block";
-                    document.getElementById("hunt-list").style.display = "none";
-                    document.getElementById("refresh").style.display = "none";
+                let treasureHuntID = treasureHuntsArray[i].uuid;
 
-                    selectedChallengeID = treasureHuntID;
-                })
+                if (startsLater) {
+                    listButton.addEventListener("click", () => {
+                        alert(`The selected treasure hunt is now active right now. Please try again later.`)
+                    });
+                }
+                else {
+                    //select the treasure hunt and then open the form
+                    listButton.addEventListener("click", () => {
+                        document.getElementById("hunt-start").style.display = "block";
+                        document.getElementById("hunt-list").style.display = "none";
+                        document.getElementById("refresh").style.display = "none";
+
+                        selectedChallengeID = treasureHuntID;
+                    });
+                }
 
                 listItem.appendChild(listButton);
                 challengesList.appendChild(listItem);
@@ -78,7 +99,7 @@ let startForm = document.getElementById("start-form");
 startForm.addEventListener("submit", (e) => {
     e.preventDefault();
     playerName = document.getElementById("player_name").value;
-    playerEmail = document.getElementById("player_email").value;
+    // playerEmail = document.getElementById("player_email").value;
 
     startChallenge(selectedChallengeID);
 })
@@ -250,6 +271,7 @@ async function getAnswer() {
                 //correct answer
             }
             else {
+                window.alert("The answer is wrong");
                 //wrong answer
             }
 

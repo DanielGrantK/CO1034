@@ -104,6 +104,16 @@ body {
 .header-links a:hover {
     color: var(--main);
 }
+.social-media-icon1 {
+    position: absolute;
+    right: 60px;
+    top: -5px;
+}
+.social-media-icon2 {
+    position: absolute;
+    right: 10px;
+    top: -5px;
+}
 
 /*======= FIRST BLOCK =======*/
 
