@@ -466,9 +466,52 @@ async function gameOver() {
 
     //show the final message
     document.getElementById("question").style.display = "block";
-    document.getElementById("question-text").textContent = "Game over! Your final score: " + playerScore;
+    document.getElementById("question-text").textContent = "Hunt complete! Your final score: " + playerScore;
     scoreDisplay.textContent = "Score: " + playerScore;
 
-    //leaderboards will be added in the future
+    // show the leaderboard
+    await getLeaderboard();
 }
 
+//get the top 10 players from the server and show them
+async function getLeaderboard() {
+
+    let url_leaderboard = "https://codecyprus.org/th/api/leaderboard?session=" + session +
+        "&sorted&limit=10";
+
+    try {
+        const response = await fetch(url_leaderboard);
+        const treasureHuntLeaderboard = await response.json();
+
+        if (treasureHuntLeaderboard.status === "OK") {
+
+            let list = document.getElementById("leaderboard-list");
+            list.innerHTML = "";
+
+            //one line for every player
+            for (let i = 0; i < treasureHuntLeaderboard.leaderboard.length; i++) {
+
+                let entry = treasureHuntLeaderboard.leaderboard[i];
+
+                let listItem = document.createElement("li");
+                listItem.textContent = entry.player + " - " + entry.score;
+
+                //make the current player red if he is in the top 10 
+                if (entry.player === playerName) {
+                    listItem.classList.add("leaderboard-me");
+                }
+
+                list.appendChild(listItem);
+            }
+
+            //show the leaderboard section
+            document.getElementById("leaderboard").style.display = "block";
+        }
+        else {
+            console.log("Error: ", treasureHuntLeaderboard.errorMessages);
+        }
+    }
+    catch (error) {
+        console.log("Error: ", error);
+    }
+}

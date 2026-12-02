@@ -506,3 +506,52 @@ h3 {
 .error-ok:hover {
     border: 2px solid var(--dark);
 }
+
+/*========= LEADERBOARD =========*/ /*ihor*/
+.leaderboard {
+    margin-top: 30px;
+}
+
+.leaderboard-inner {
+    text-align: center;
+}
+
+.leaderboard-list {
+    max-width: 400px;
+    margin: 20px auto;
+    list-style-position: inside;
+    background: var(--white);
+    border: 2px solid var(--gray);
+    border-radius: 20px;
+}
+
+.leaderboard-list li { /*under linse after each player*/
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--light);
+    color: var(--dark);
+    font-weight: 600;
+}
+
+.leaderboard-list li:last-child { /*no underline for the last player*/
+    border-bottom: none;
+}
+
+.leaderboard-list li.leaderboard-me {
+    color: var(--main);
+}
+
+.button-play-again { 
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--main);
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    border: 2px solid var(--main);
+    transition: 0.2s;
+}
+
+.button-play-again:hover {
+    border: 2px solid var(--main-dark);
+}
