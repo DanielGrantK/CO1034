@@ -14,7 +14,6 @@ document.getElementById("error-ok").addEventListener("click", () => {
 //variables for the START
 let appName = "Lynx_Trail";
 let playerName = "";
-// let playerEmail = "";
 
 //variables for the game
 let treasureHuntsArray = [];
@@ -42,6 +41,8 @@ let treasureHuntAnswer = "";
 //location
 let longitude = 0;
 let latitude = 0;
+let locationDenied = false;
+let locationTimer = 0;
 
 function getChallenges() {
     fetch("https://codecyprus.org/th/api/list")
@@ -76,7 +77,7 @@ function getChallenges() {
 
                 if (startsLater) {
                     listButton.addEventListener("click", () => {
-                        alert(`The selected treasure hunt is now active right now. Please try again later.`)
+                        alert(`The selected treasure hunt is not active right now. Please try again later.`)
                     });
                 }
                 else {
@@ -98,7 +99,7 @@ function getChallenges() {
 
 getChallenges();
 
-//save the player name and email
+//save the player name
 let startForm = document.getElementById("start-form");
 startForm.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -121,7 +122,7 @@ async function startChallenge(selectedChallengeID) {
             session = treasureHuntGame.session;
             numOfQuestions = treasureHuntGame.numOfQuestions;
 
-            locationUpdate();
+            locationUpdate(); // start sending the location
             await getQuestion();
         }
         else {
@@ -149,6 +150,12 @@ async function getQuestion() {
         console.log(treasureHuntQuestion);
 
         if (treasureHuntQuestion.status === "OK") {
+
+            // the player answered all questions
+            if (treasureHuntQuestion.completed === true) {
+                gameOver();
+                return;
+            }
 
             //display the question
             document.getElementById("question").style.display = "block";
@@ -195,7 +202,12 @@ async function getQuestion() {
             }
 
             if (requiresLocation === true) {
-                getLocation();
+                if (locationDenied === true) {
+                    blockLocationQuestion();
+                }
+                else {
+                    getLocation();
+                }
             }
 
         }
@@ -315,6 +327,7 @@ async function skipQuestion() {
             }
             else {
                 //go to leaderboards
+                gameOver();
             }
         }
         else {
@@ -354,11 +367,50 @@ async function getScore() {
 function getLocation() {
 
     if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(showPosition);
+        navigator.geolocation.getCurrentPosition(showPosition, locationError);
     }
     else {
         console.log("Geolocation is not supported");
         alert("Geolocation is not supported by your browser.");
+    }
+}
+
+
+//if location was denied: hide the answers, only Skip is left
+function blockLocationQuestion() {
+
+    document.getElementById(questionType).style.display = "none";
+
+    let message = "This question needs your location. Press Skip to continue (" + skipScore + " points).";
+
+    if (canBeSkipped === false) {
+        message = "This question needs your location and can't be skipped. Please allow location access and reload the page.";
+    }
+
+    document.getElementById("error-message-text").textContent = message;
+    document.getElementById("error-alert").style.display = "block";
+}
+
+//the browser could not get the location
+function locationError(error) {
+
+    console.log("Location error: ", error.code, error.message);
+    
+    if (error.code !== 1) {
+        return;
+    }
+
+    if (locationDenied === false) {
+
+        locationDenied = true;
+
+        if (requiresLocation === true) {
+            blockLocationQuestion();
+        }
+        else {
+            document.getElementById("error-message-text").textContent = "Location is off. Questions that need your location will have to be skipped.";
+            document.getElementById("error-alert").style.display = "block";
+        }
     }
 }
 
@@ -386,11 +438,37 @@ async function showPosition(position) {
     }
 }
 
-function locationUpdate() {
+// location updates every 2 minutes
+function locationUpdate() { 
     getLocation();
 
-    //update the location every 2 minutes
-    setInterval(getLocation, 120000);
+    //saving the timer into variable so func "gameOver()" can stop it
+    locationTimer = setInterval(getLocation, 120000);
 }
 
+
+//end of the game: stop the location timer and show the final score
+async function gameOver() {
+
+    //stop sending the location
+    clearInterval(locationTimer);
+
+    //get the final score from the server
+    await getScore();
+
+    //hide all answer types and the bottom block (time, questions left, skip)
+    document.getElementById("BOOLEAN").style.display = "none";
+    document.getElementById("MCQ").style.display = "none";
+    document.getElementById("INTEGER").style.display = "none";
+    document.getElementById("NUMERIC").style.display = "none";
+    document.getElementById("TEXT").style.display = "none";
+    document.getElementById("bottom-block").style.display = "none";
+
+    //show the final message
+    document.getElementById("question").style.display = "block";
+    document.getElementById("question-text").textContent = "Game over! Your final score: " + playerScore;
+    scoreDisplay.textContent = "Score: " + playerScore;
+
+    //leaderboards will be added in the future
+}
 
