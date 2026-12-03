@@ -56,3 +56,31 @@ Nayia added links for the social media, fixed treasure hunt list and made adjust
 
 <=======================================================>
 <=======================================================>
+
+<======= Meeting 23/11 Monday =======>
+On 23/11 we reviewed the progress of the project.
+The landing page was finalized by Nayia and Savvas.
+Anastasija has almost finished app.html, appstyle.css and appscript.js.
+
+<======================================================>
+
+
+<======= Meeting 30/11 Monday =======>
+On 30/11 we assigned the next tasks.
+Daniel is fixing the code merge and working on mobile adaptation.
+Ihor is building an additional section that leads to the leaderboard.
+Ekesh is working on live tracking of the player's position.
+Savvas is adding a QR code.
+Nayia is working on error notifications and adding interactive social media links.
+
+<======================================================>
+
+
+<======= Meeting 02/12 Wednesday =======>
+On 02/12 we reviewed the progress of the project.
+Nayia redesigned the colors.
+The leaderboard was completed by Ihor, with additional design work.
+The end-of-game phrase was changed.
+
+<======================================================>
+
