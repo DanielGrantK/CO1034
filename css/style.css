@@ -104,15 +104,18 @@ body {
 .header-links a:hover {
     color: var(--main);
 }
+
 .social-media-icon1 {
     position: absolute;
-    right: 60px;
-    top: -5px;
+    align-column: left;
 }
 .social-media-icon2 {
     position: absolute;
-    right: 10px;
-    top: -5px;
+    align-column: left;
+}
+social-media-icon3{
+    position: absolute;
+    align-column: left;
 }
 
 /*======= FIRST BLOCK =======*/
@@ -312,6 +315,10 @@ h2 {
     color: var(--main);
     border-color: var(--white);
 }
+
+
+
+
 
 /*======== FOOTER ========*/
 
