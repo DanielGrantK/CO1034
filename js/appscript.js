@@ -181,7 +181,7 @@ async function getQuestion() {
 
             //question number
             currentQuestionIndex = treasureHuntQuestion.currentQuestionIndex;
-            // show the QR code only on question 6 (index starts at 0, so 6th question = 5)
+            // show the QR code only on question 6
             document.getElementById("question-qr").style.display =
                 (currentQuestionIndex === 5) ? "block" : "none";
             let questionsLeft = document.getElementById("questions-left");
