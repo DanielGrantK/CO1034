@@ -337,7 +337,7 @@ h3 {
 }
 
 .mcq-option-b {
-    background: var(--gray);
+    background: var(--dark);
     color: var(--white);
     display: inline-block;
     padding: 20px 200px;
@@ -345,7 +345,7 @@ h3 {
     font-size: 40px;
     font-weight: 1000;
     border-radius: 20px;
-    border: 5px solid var(--dark);
+    border: 5px solid var(--gray);
     transition: 0.2s;
 }
 
@@ -355,7 +355,7 @@ h3 {
 }
 
 .mcq-option-c {
-    background: var(--gray);
+    background: var(--dark);
     color: var(--white);
     display: inline-block;
     padding: 20px 200px;
@@ -363,7 +363,7 @@ h3 {
     font-size: 40px;
     font-weight: 1000;
     border-radius: 20px;
-    border: 5px solid var(--dark);
+    border: 5px solid var(--gray);
     transition: 0.2s;
 }
 

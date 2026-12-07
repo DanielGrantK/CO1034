@@ -288,8 +288,8 @@ h2 {
 }
 
 .btn-light:hover {
-    background: var(--light);
-    border-color: var(--light);
+    background: var(--main);
+    color: var(--white);
 }
 
 .btn-outline-light {
@@ -311,7 +311,6 @@ h2 {
 .social-media-icon:hover i {
     color: var(--main);
 }
-
 /*======== FOOTER ========*/
 
 .footer {

@@ -84,3 +84,7 @@ The end-of-game phrase was changed.
 
 <======================================================>
 
+<======= Meeting 07/12 Monday =======>
+Nayia completed the Unit testing.
+
+<======================================================>
