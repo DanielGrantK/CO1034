@@ -97,12 +97,13 @@
     }
 
     let testPairs = [
+        { score: -1, expected: -1 },
         { score: 5, expected: 5 },
         { score: 0, expected: 0 },
+        { score: undefined, expected: 0 },
         { score: 42, expected: 42 },
-        { score: -1, expected: -1 },
-        { score: "hello", expected: 0 },
-        { score: undefined, expected: 0 }
+        { score: -22, expected: -22 },
+        { score: "hello", expected: 0 }
     ];
 
     async function testScore(score) {
