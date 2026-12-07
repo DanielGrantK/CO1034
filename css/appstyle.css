@@ -555,3 +555,118 @@ h3 {
 .button-play-again:hover {
     border: 2px solid var(--main-dark);
 }
+
+/*========= PHONES =========*/
+@media (max-width: 768px) {
+
+    /* ---- header: smaller logo and buttons so everything fits in one row ---- */
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo img {
+        height: 40px;
+    }
+
+    .button-help,
+    .button-account {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+
+    /* ---- titles ---- */
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    /* ---- list of hunts: buttons as wide as the screen allows ---- */
+    .hunts {
+        align-items: stretch;/* every hunt button takes the full width */
+    }
+
+    .hunts li button {
+        width: 100%;
+    }
+
+    /* ---- true / false: two equal buttons side by side ---- */
+    .bool-options {
+        width: 90%; /* same side space as the rest of the page */
+        margin: 30px auto 0;
+    }
+
+    .bool-option-true,
+    .bool-option-false {
+        flex: 1; /* both buttons share the width equally */
+        padding: 30px 0;
+        font-size: 28px;
+    }
+
+    .mcq-options-a-b {
+        margin-top: 30px;
+    }
+
+    .mcq-options-a-b,
+    .mcq-options-c-d {
+        width: 90%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .mcq-option-a,
+    .mcq-option-b,
+    .mcq-option-c,
+    .mcq-option-d {
+        flex: 1;         /* 2 buttons per row, same width */
+        padding: 20px 0; /* was 200px on the sides = too wide for phones */
+        font-size: 30px;
+    }
+
+    /* ---- number and text answers: input and Submit in one row ---- */
+    .integer-option form,
+    .numeric-option form,
+    .text-option form {
+        display: flex;
+        gap: 10px;
+        width: 90%;
+    }
+
+    .integer-input,
+    .numeric-input,
+    .text-input {
+        flex: 1;     /* the input takes the free space */
+        min-width: 0;/* allow the input to get narrower than its default size */
+        padding: 12px 15px;    
+        font-size: 18px;
+    }
+
+    .integer-button,
+    .numeric-button,
+    .text-button {
+        padding: 12px 16px;
+        font-size: 18px;
+    }
+
+    /* ---- bottom block: closer to the question, smaller text ---- */
+    .bottom-block {
+        margin-top: 30px;
+    }
+
+    .bottom-block-inner {
+        margin-top: 0;
+        gap: 10px;
+        font-size: 14px;
+    }
+
+    /* ---- error box: fits the screen, grows with the text ---- */
+    .error-message {
+        width: 90%;
+        height: auto;
+        min-height: 150px;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .error-message-text {
+        font-size: 18px;
+    }
+}
