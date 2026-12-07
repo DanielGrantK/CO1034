@@ -544,7 +544,10 @@ function qrReader() {
     scanner = new Instascan.Scanner(opts);
 
     Instascan.Camera.getCameras().then(function(availableCameras) {
+
         cameras = availableCameras;
+
+        console.log(cameras.map(c => c.name));
 
         if (cameras.length > 0) {
             currentCamera = 0;
@@ -582,10 +585,13 @@ function switchCamera() {
             else {
                 currentCamera = 0;
             }
-            scanner.start(cameras[currentCamera]);
 
-        }).catch(function(e) {
-            console.error(e);
+            return scanner.start(cameras[currentCamera]);
+
+        }).catch(function() {
+            currentCamera = 0;
+            console.log("no other available cameras")
+            return scanner.start(cameras[0]);
         })
     }
 }

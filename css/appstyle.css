@@ -97,7 +97,6 @@ h3 {
 .question-qr {
     width: 30px;
     height: 30px;
-    object-fit: contain;
     background: transparent;
     vertical-align: middle;
 }
@@ -646,12 +645,12 @@ h3 {
     }
 
     .button-qr {
-        padding: 2px 14px;
+        padding: 1px 10px;
     }
 
     .question-qr {
-        width: 27px;
-        height: 27px;
+        width: 30px;
+        height: 30px;
     }
 
     /* ---- titles ---- */
