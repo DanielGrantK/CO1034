@@ -46,6 +46,7 @@ let locationTimer = 0;
 
 function getChallenges() {
     fetch("https://codecyprus.org/th/api/list")
+
         .then(response => response.json()) //Parse JSON text to JavaScript object
         .then(jsonObject => {
             console.log(jsonObject);
@@ -154,6 +155,7 @@ async function getQuestion() {
             // the player answered all questions
             if (treasureHuntQuestion.completed === true) {
                 gameOver();
+                document.getElementById("question-qr").style.display = "none";
                 return;
             }
 
@@ -179,6 +181,9 @@ async function getQuestion() {
 
             //question number
             currentQuestionIndex = treasureHuntQuestion.currentQuestionIndex;
+            // show the QR code only on question 6 (index starts at 0, so 6th question = 5)
+            document.getElementById("question-qr").style.display =
+                (currentQuestionIndex === 5) ? "block" : "none";
             let questionsLeft = document.getElementById("questions-left");
             questionsLeft.textContent = (currentQuestionIndex + 1) + " of " + numOfQuestions + " Questions";
 
