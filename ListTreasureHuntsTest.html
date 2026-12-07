@@ -3,8 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <title>List Treasure Hunts Test</title>
-</head>
-<body>
+    <!DOCTYPE html>
+    </head>
+    <body>
 
-</body>
-</html>
+    <h1>List Treasure Hunts Test</h1>
+
+    <h2>Manual Testing</h2>
+
+    <input id="number-of-ths" placeholder="Enter the number of ths "  />
+    <input type="button" value="Test" onClick="testManual()" />
+
+    <p>You requested the number of ths <span id="numberOfTHRequested">X</span> and got actual number of ths of <span id="numberOfTHReceived">Y</span></p>
+
+    <p>Test Result: <span id="testResult">Pending</span></p>
+
+    <ol id="THItems">
+
+    </ol>
+
+    <hr/>
+
+    <h2>Automated testing</h2>
+
+    <input type="button" value="Run Auto Tests" onClick="testAuto()" />
+
+    <br/>
+
+    <table id="test-results-table" border="1">
+        <tr>
+            <th>Input (number-of-ths)</th>
+            <th>Expected</th>
+            <th>Computed/Actual</th>
+            <th>Passed</th>
+        </tr>
+    </table>
+
+    <script>
+
+        const numberOfTHElement = document.getElementById('number-of-ths');
+        const numberOfTHRequestedElement = document.getElementById('numberOfTHRequested');
+        const numberOfTHReceivedElement = document.getElementById('numberOfTHReceived');
+        const thItemsElement = document.getElementById("THItems");
+        const testResultElement = document.getElementById('testResult');
+
+        function testManual() {
+
+            thItemsElement.innerHTML = '';
+
+            //Get the score parameter from the input:
+            let numberOfThs = numberOfTHElement.value;
+            numberOfTHRequestedElement.innerHTML = numberOfThs;
+
+            const url = `https://codecyprus.org/th/test-api/list?number-of-ths=${numberOfThs}`;
+
+            fetch(url)
+                .then(value => value.json())
+                .then(data => {
+
+                    if (data.status === 'OK') {
+                        numberOfTHReceivedElement.innerHTML = data.treasureHunts.length;
+
+                        for (let i = 0; i < data.treasureHunts.length; i++) {
+                            thItemsElement.innerHTML += `<li>${data.treasureHunts[i].name}</li>`;
+                        }
+
+                        let success = numberOfThs == data.treasureHunts.length;
+
+                        testResultElement.innerHTML = success ? "✅" : "❌";
+
+                    }
+                    else {
+                        alert("ERROR");
+                    }
+
+                });
+
+        }
+
+        async function testAuto() {
+            document.getElementById("test-results-table").innerHTML = "<tr>\n" +
+                "        <th>Input (number-of-ths)</th>\n" +
+                "        <th>Expected</th>\n" +
+                "        <th>Computed/Actual</th>\n" +
+                "        <th>Passed</th>\n" +
+                "    </tr>";
+
+            let html = "";
+
+            for (i in testPairs) {
+                let pair = testPairs[i];
+                let computed = await testList(pair.numberOfThs);
+                let success = computed === pair.expected;
+                html +=
+                    "<tr>\n" +
+                    "    <td>" + pair.numberOfThs + "</td>" +
+                    "    <td>" + pair.expected + "</td>" +
+                    "    <td>" + computed + "</td>" +
+                    "    <td><img src='" + (success ? 'images/correct.png' : 'images/wrong.png') + "' alt='Success or failed icon' style=' width: 25px'/>" +
+                    "</td>";
+            }
+
+            document.getElementById("test-results-table").innerHTML += html;
+
+        }
+
+        let testPairs = [
+            { numberOfThs: 2, expected: 2 },
+            { numberOfThs: "treasure", expected: 0 },
+            { numberOfThs: 0, expected: 0 },
+            { numberOfThs: 25, expected: 25 },
+            { numberOfThs: -15, expected: 0 },
+            { numberOfThs: "hunt", expected: 0 },
+            { numberOfThs: undefined, expected: 0 }
+        ];
+
+        async function testList(numberOfThs) {
+            const url = `https://codecyprus.org/th/test-api/list?number-of-ths=${numberOfThs}`;
+            let response = await fetch(url);
+            let data = await response.json();
+            return data.treasureHunts.length;
+        }
+
+
+
+    </script>
+
+
+    </body>
+    </html>
