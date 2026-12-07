@@ -273,7 +273,9 @@ h3 {
     background: var(--gray);
     color: var(--white);
     display: inline-block;
-    padding: 50px 50px;
+    padding: 50px;
+    width: 300px;
+    text-align: center;
     text-decoration: none; /*To remove underlining of links*/
     font-size: 40px;
     font-weight: 1000;
@@ -290,7 +292,9 @@ h3 {
     background: var(--gray);
     color: var(--white);
     display: inline-block;
-    padding: 50px 50px;
+    padding: 50px;
+    width: 300px;
+    text-align: center;
     text-decoration: none; /*To remove underlining of links*/
     font-size: 40px;
     font-weight: 1000;
@@ -565,9 +569,9 @@ h3 {
 /*========= QR CODE =========*/
 .qr-code-reader {
     display: none;
-    position: fixed;
+    position: absolute;
     top: 75px;
-    bottom: 10px;
+    bottom: auto;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
@@ -583,12 +587,15 @@ h3 {
 .qr-reader-preview {
     position: relative;
     width: 100%;
+    height: auto;
     border-radius: 20px;
 }
 
 .qr-code-reader video {
     display: block;
     width: 100%;
+    max-width: 100%;
+    height: auto;
     border-radius: 20px;
 }
 

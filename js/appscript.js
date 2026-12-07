@@ -542,7 +542,7 @@ function qrReader() {
     var opts = {
         continuous: true,
         video: document.getElementById('preview'),
-        mirror: true,
+        mirror: false,
         captureImage: false,
         backgroundScan: true,
         refractoryPeriod: 5000,
@@ -572,8 +572,20 @@ function qrReader() {
         console.log(content);
         document.getElementById("content").innerHTML = content;
 
+        scanner.stop();
         document.getElementById ('preview').style.display = "none";
         document.getElementById ('switch-camera').style.display = "none";
+
+        if (content.startsWith("http://") || content.startsWith("https://")) {
+            document.getElementById("content").innerHTML =
+                `<a href="${content}" target="_blank">${content}</a>`;
+        }
+        else {
+            document.getElementById("content").onclick = function () {
+                navigator.clipboard.writeText(content);
+                alert("Copied to clipboard");
+            }
+        }
     });
 }
 
