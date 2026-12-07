@@ -562,6 +562,7 @@ function qrReader() {
         document.getElementById("content").innerHTML = content;
 
         document.getElementById ('preview').style.display = "none";
+        document.getElementById ('switch-camera').style.display = "none";
     });
 }
 
@@ -574,15 +575,17 @@ function qrClose() {
 
 function switchCamera() {
     if (cameras.length > 1) {
-        scanner.stop();
+        scanner.stop().then(function() {
+            if (currentCamera === 0) {
+                currentCamera = 1;
+            }
+            else {
+                currentCamera = 0;
+            }
+            scanner.start(cameras[currentCamera]);
 
-        if (currentCamera === 0) {
-            currentCamera = 1;
-            scanner.start(cameras[currentCamera]);
-        }
-        else {
-            currentCamera = 0;
-            scanner.start(cameras[currentCamera]);
-        }
+        }).catch(function(e) {
+            console.error(e);
+        })
     }
 }
