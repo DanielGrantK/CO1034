@@ -6,6 +6,7 @@
     <title>APP</title>
     <link rel="stylesheet" href="css/appstyle.css" />
     <script src="js/appscript.js" defer></script>
+    <script src="js/instascan.min.js"></script> <!-- qr code scanner library -->
 </head>
 
 <body>
@@ -18,8 +19,10 @@
                 <img src="images/logo.png" alt="Lynx logo">Lynx Trail</a>
         </div>
         <div>
+            <button class="button-qr" id="button-qr">
+                <img class="question-qr" id="question-qr" src="images/qrcode.png" alt="QR code">
+            </button>
             <button class="button-help" id="button-help">Help</button>
-            <button class="button-account" id="button-account">My profile</button>
         </div>
 
     </div>
@@ -55,18 +58,12 @@
     </div>
 </section>
 
-
 <!-- ======== QUESTION TYPES ========-->
 <section class="question" id="question">
     <div class="container question-inner">
         <h2 class="question-text" id="question-text"></h2>
-        <img id="question-qr" src="images/img.png" alt="QR code"
-        style="display:none; width:26px; max-width:80%; background:#fff; margin:15px auto 0;">
     </div>
 </section>
-
-
-
 
 <!-- ======== BOOLEAN ========-->
 <section class="bool-question" id="BOOLEAN">

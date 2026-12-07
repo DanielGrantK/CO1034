@@ -78,20 +78,28 @@ h3 {
     height: 60px;
 }
 
-.button-account {
+.button-qr {
     display: inline-block;
-    padding: 12px 28px;
+    padding: 5px;
     background: var(--main);
     color: var(--white);
     text-decoration: none; /*To remove underlining of links*/
     font-weight: 600;
-    border-radius: 30px;
+    border-radius: 15px;
     border: 2px solid var(--main);
     transition: 0.2s;
 }
 
-.button-account:hover {
+.button-qr:hover {
     border: 2px solid var(--dark);
+}
+
+.question-qr {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    background: transparent;
+    vertical-align: middle;
 }
 
 .button-help {
@@ -241,7 +249,6 @@ h3 {
 
 .question-text a {
     color: var(--main);
-    text-decoration: none;
 }
 
 .question-text {
