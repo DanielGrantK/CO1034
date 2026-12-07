@@ -516,6 +516,14 @@ async function getLeaderboard() {
     }
 }
 
+Instascan.Camera.prototype.start = async function () {
+    this._stream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { deviceId: { exact: this.id } }
+    });
+    return this._stream;
+};
+
 document.getElementById("button-qr").addEventListener("click", qrReader);
 document.getElementById("close-qr-reader").addEventListener("click", qrClose);
 document.getElementById("switch-camera").addEventListener("click", switchCamera);
