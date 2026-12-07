@@ -324,8 +324,11 @@ h2 {
 /*======== PHONES ========*/
 @media (max-width: 768px) {
 
-    .header-links {
-        display: none;
+    
+    .header-inner {
+        height: auto;   /* let the header grow to two rows */
+        flex-wrap: wrap;/* allow the links to move to a new row */
+        padding: 10px 0 0;
     }
 
     .logo {
@@ -336,6 +339,34 @@ h2 {
         height: 40px;
     }
 
+    .header-links {
+        order: 3;/* put the links after Sign up = second row */
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+        padding: 10px 0;
+        border-top: 1px solid var(--white-gray);
+    }
+
+    .header-links a {
+        margin: 0 10px;
+        font-size: 15px;
+    }
+
+    /* ---- smaller titles and less space between sections ---- */
+    h2 {
+        font-size: 1.6rem;
+        margin-bottom: 30px;
+    }
+
+    .features,
+    .how,
+    .cta {
+        padding: 50px 0;
+    }
+
+    /* ---- first block: everything in one column, centered ---- */
     .first-block {
         padding: 50px 0;
     }
@@ -345,8 +376,16 @@ h2 {
         flex-direction: column;
     }
 
+    .first-block-text {
+        text-align: center;
+    }
+
     .first-block h1 {
-        font-size: 2.4rem;
+        font-size: 2.2rem;
+    }
+
+    .first-block-buttons {
+        justify-content: center;
     }
 
     .mockup {
@@ -354,7 +393,34 @@ h2 {
         margin-left: 0;
     }
 
+    /* ---- stats band ---- */
     .stats strong {
         font-size: 1.6rem;
+    }
+
+    /* ---- how it works: circle on the left, text on the right ---- */
+    .how .cards {
+        gap: 20px;
+    }
+
+    .step {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        text-align: left;
+    }
+
+    .step span {
+        margin: 0;     /* no "auto" centering above the text */
+        flex-shrink: 0;/* the circle never gets squeezed */
+    }
+
+    /* ---- space between the buttons and the social icons ---- */
+    #icons_menu {
+        margin-top: 20px;
+    }
+
+    section {
+        scroll-margin-top: 120px;
     }
 }
