@@ -515,3 +515,53 @@ async function getLeaderboard() {
         console.log("Error: ", error);
     }
 }
+
+document.getElementById("button-qr").addEventListener("click", qrReader);
+document.getElementById("close-qr-reader").addEventListener("click", qrClose);
+
+var scanner;
+
+//qr code reader
+function qrReader() {
+
+    document.getElementById ('qr-code-reader').style.display = "block";
+    document.getElementById ('preview').style.display = "block";
+    document.getElementById ('content').style.display = "block";
+
+    var opts = {
+        continuous: true,
+        video: document.getElementById('preview'),
+        mirror: true,
+        captureImage: false,
+        backgroundScan: true,
+        refractoryPeriod: 5000,
+        scanPeriod: 1
+    };
+
+    scanner = new Instascan.Scanner(opts);
+
+    Instascan.Camera.getCameras().then(function (cameras) {
+        if (cameras.length > 0) {
+            scanner.start(cameras[0]);
+        } else {
+            console.error('No cameras found.');
+            alert("No cameras found.");
+        }
+    }).catch(function (e) {
+        console.error(e);
+    });
+
+    scanner.addListener('scan', function (content) {
+        console.log(content);
+        document.getElementById("content").innerHTML = content;
+
+        document.getElementById ('preview').style.display = "none";
+    });
+}
+
+function qrClose() {
+    if (scanner) {
+        scanner.stop();
+    }
+    document.getElementById("qr-code-reader").style.display = "none";
+}

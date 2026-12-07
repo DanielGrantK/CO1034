@@ -80,12 +80,12 @@ h3 {
 
 .button-qr {
     display: inline-block;
-    padding: 5px;
+    padding: 5px 10px;
     background: var(--main);
     color: var(--white);
     text-decoration: none; /*To remove underlining of links*/
     font-weight: 600;
-    border-radius: 15px;
+    border-radius: 30px;
     border: 2px solid var(--main);
     transition: 0.2s;
 }
@@ -563,6 +563,50 @@ h3 {
     border: 2px solid var(--main-dark);
 }
 
+/*========= QR CODE =========*/
+.qr-code-reader {
+    display: none;
+    position: fixed;
+    top: 75px;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: var(--gray);
+    width: 90%;
+    max-width: 700px;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    justify-content: center;
+}
+
+.qr-code-reader video {
+    display: block;
+    width: 100%;
+    border-radius: 20px;
+}
+
+.close-qr-reader {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    display: block;
+    padding: 5px 10px;
+    border-radius: 50px;
+    background: var(--main);
+    color: var(--white);
+    border: 2px solid var(--main);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.close-qr-reader:hover {
+    border: 2px solid var(--main-dark);
+    background: var(--main-dark);
+}
+
 /*========= PHONES =========*/
 @media (max-width: 768px) {
 
@@ -575,10 +619,18 @@ h3 {
         height: 40px;
     }
 
-    .button-help,
-    .button-account {
+    .button-help {
         padding: 8px 14px;
         font-size: 14px;
+    }
+
+    .button-qr {
+        padding: 2px 14px;
+    }
+
+    .question-qr {
+        width: 27px;
+        height: 27px;
     }
 
     /* ---- titles ---- */
@@ -675,5 +727,14 @@ h3 {
 
     .error-message-text {
         font-size: 18px;
+    }
+
+    .qr-code-reader {
+        top: 90px;
+        bottom: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        height: auto;
     }
 }
