@@ -581,10 +581,31 @@ h3 {
     justify-content: center;
 }
 
+.qr-reader-preview {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+}
+
 .qr-code-reader video {
     display: block;
     width: 100%;
     border-radius: 20px;
+}
+
+.switch-camera {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    z-index: 5;
+    display: block;
+    padding: 5px 10px;
+    border-radius: 50px;
+    background: var(--main);
+    color: var(--white);
+    border: 2px solid var(--main);
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .close-qr-reader {

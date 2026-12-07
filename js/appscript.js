@@ -518,8 +518,11 @@ async function getLeaderboard() {
 
 document.getElementById("button-qr").addEventListener("click", qrReader);
 document.getElementById("close-qr-reader").addEventListener("click", qrClose);
+document.getElementById("switch-camera").addEventListener("click", switchCamera);
 
 var scanner;
+let cameras = [];
+let currentCamera = 0;
 
 //qr code reader
 function qrReader() {
@@ -540,9 +543,12 @@ function qrReader() {
 
     scanner = new Instascan.Scanner(opts);
 
-    Instascan.Camera.getCameras().then(function (cameras) {
+    Instascan.Camera.getCameras().then(function(availableCameras) {
+        cameras = availableCameras;
+
         if (cameras.length > 0) {
-            scanner.start(cameras[0]);
+            currentCamera = 0;
+            scanner.start(cameras[currentCamera]);
         } else {
             console.error('No cameras found.');
             alert("No cameras found.");
@@ -564,4 +570,19 @@ function qrClose() {
         scanner.stop();
     }
     document.getElementById("qr-code-reader").style.display = "none";
+}
+
+function switchCamera() {
+    if (cameras.length > 1) {
+        scanner.stop();
+
+        if (currentCamera === 0) {
+            currentCamera = 1;
+            scanner.start(cameras[currentCamera]);
+        }
+        else {
+            currentCamera = 0;
+            scanner.start(cameras[currentCamera]);
+        }
+    }
 }
