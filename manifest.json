@@ -1,0 +1,23 @@
+{
+  "name": "Lynx Trail",
+  "short_name": "Lynx Trail",
+  "lang": "en-US",
+  "start_url": "app.html",
+  "display": "standalone",
+  "background_color": "#fdf3ec",
+  "theme_color": "#fdf3ec",
+  "icons": [
+    {
+      "src": "images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

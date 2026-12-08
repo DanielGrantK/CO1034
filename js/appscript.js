@@ -637,3 +637,11 @@ document.getElementById("button-help").addEventListener("click", function () {
 document.getElementById("close-help").addEventListener("click", function () {
     document.getElementById("help").style.display = "none";
 });
+
+//register the service worker
+window.onload = () => {
+    'use strict';
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('serviceWorker.js');
+    }
+}
