@@ -531,6 +531,7 @@ document.getElementById("switch-camera").addEventListener("click", switchCamera)
 var scanner;
 let cameras = [];
 let currentCamera = 0;
+let switchCam = false;
 
 //qr code reader
 function qrReader() {
@@ -596,22 +597,27 @@ function qrClose() {
     document.getElementById("qr-code-reader").style.display = "none";
 }
 
-function switchCamera() {
+async function switchCamera() {
+
     if (cameras.length > 1) {
-        scanner.stop().then(function() {
-            if (currentCamera === 0) {
-                currentCamera = 1;
-            }
-            else {
-                currentCamera = 0;
-            }
 
-            return scanner.start(cameras[currentCamera]);
+        let nextCam = currentCamera === 0 ? 1 : 0;
 
-        }).catch(function() {
-            currentCamera = 0;
-            console.log("no other available cameras")
-            return scanner.start(cameras[0]);
-        })
+        try {
+            await scanner.stop();
+            await scanner.start(cameras[nextCam]);
+            currentCamera = nextCam;
+        }
+        catch (error) {
+            console.log(error);
+            document.getElementById("video-msg").style.display = "block";
+            document.getElementById("video-msg").innerHTML = "No other available cameras";
+
+            setTimeout (function () {
+                document.getElementById("video-msg").style.display = "none";
+            }, 2000)
+
+            qrReader();
+        }
     }
 }

@@ -614,6 +614,22 @@ h3 {
     text-decoration: none;
 }
 
+.video-msg {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
+    z-index: 10;
+    border-radius: 10px;
+    padding: 12px 20px;
+    background: var(--white);
+    color: var(--dark);
+    font-weight: 400;
+    text-align: center;
+}
+
 .close-qr-reader {
     position: absolute;
     top: 0;
@@ -756,7 +772,9 @@ h3 {
         font-size: 18px;
     }
 
+    /* ---- qr code reader box ---- */
     .qr-code-reader {
+        position: fixed;
         top: 90px;
         bottom: auto;
         left: 50%;
