@@ -650,6 +650,61 @@ h3 {
     background: var(--main-dark);
 }
 
+/*========= HELP =========*/
+.help {
+    display: none;
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    width: 350px;
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: 20px;
+    border: 5px solid var(--white);
+    padding: 20px;
+    z-index: 2000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.help-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.help-header h2 {
+    color: var(--dark);
+    text-align: left;
+}
+
+.close-help {
+    color: var(--white);
+    background: var(--main);
+    padding: 5px 10px;
+    border-radius: 20px;
+    border: none;
+    font-weight: 600;
+}
+
+.close-help:hover {
+    background: var(--main-dark);
+}
+
+.help-item {
+    margin-bottom: 10px;
+}
+
+.help-item h4 {
+    color: var(--dark);
+    margin-bottom: 2px;
+}
+
+.help-item p {
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
 /*========= PHONES =========*/
 @media (max-width: 768px) {
 
@@ -781,5 +836,12 @@ h3 {
         transform: translateX(-50%);
         width: 90%;
         height: auto;
+    }
+
+    /* ---- help ---- */
+    .help {
+        width: 90%;
+        right: 5%;
+        top: 80px;
     }
 }

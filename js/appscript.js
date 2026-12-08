@@ -516,6 +516,7 @@ async function getLeaderboard() {
     }
 }
 
+//get access to the camera through browser (to use back camera)
 Instascan.Camera.prototype.start = async function () {
     this._stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
@@ -524,6 +525,7 @@ Instascan.Camera.prototype.start = async function () {
     return this._stream;
 };
 
+//buttons to open, close reader and switch camera
 document.getElementById("button-qr").addEventListener("click", qrReader);
 document.getElementById("close-qr-reader").addEventListener("click", qrClose);
 document.getElementById("switch-camera").addEventListener("click", switchCamera);
@@ -531,7 +533,6 @@ document.getElementById("switch-camera").addEventListener("click", switchCamera)
 var scanner;
 let cameras = [];
 let currentCamera = 0;
-let switchCam = false;
 
 //qr code reader
 function qrReader() {
@@ -541,6 +542,7 @@ function qrReader() {
     document.getElementById ('content').style.display = "block";
     document.getElementById ('switch-camera').style.display = "block";
 
+    //default options for scanner
     var opts = {
         continuous: true,
         video: document.getElementById('preview'),
@@ -551,8 +553,10 @@ function qrReader() {
         scanPeriod: 1
     };
 
+    //create the scanner
     scanner = new Instascan.Scanner(opts);
 
+    //start the camera
     Instascan.Camera.getCameras().then(function(availableCameras) {
 
         cameras = availableCameras;
@@ -568,6 +572,7 @@ function qrReader() {
         console.error(e);
     });
 
+    //content output
     scanner.addListener('scan', function (content) {
         console.log(content);
         document.getElementById("content").innerHTML = content;
@@ -589,6 +594,7 @@ function qrReader() {
     });
 }
 
+//close the qr code reader
 function qrClose() {
     if (scanner) {
         scanner.stop();
@@ -598,6 +604,7 @@ function qrClose() {
     document.getElementById("content").onclick = null;
 }
 
+//switch between front and back cameras
 async function switchCamera() {
 
     if (cameras.length > 1) {
@@ -622,3 +629,11 @@ async function switchCamera() {
         }
     }
 }
+
+//help panel
+document.getElementById("button-help").addEventListener("click", function () {
+    document.getElementById("help").style.display = "block";
+});
+document.getElementById("close-help").addEventListener("click", function () {
+    document.getElementById("help").style.display = "none";
+});
