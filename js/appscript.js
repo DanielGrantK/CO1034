@@ -539,6 +539,7 @@ function qrReader() {
     document.getElementById ('qr-code-reader').style.display = "block";
     document.getElementById ('preview').style.display = "block";
     document.getElementById ('content').style.display = "block";
+    document.getElementById ('switch-camera').style.display = "block";
 
     var opts = {
         continuous: true,
@@ -555,8 +556,6 @@ function qrReader() {
     Instascan.Camera.getCameras().then(function(availableCameras) {
 
         cameras = availableCameras;
-
-        console.log(cameras.map(c => c.name));
 
         if (cameras.length > 0) {
             currentCamera = 0;
@@ -595,6 +594,8 @@ function qrClose() {
         scanner.stop();
     }
     document.getElementById("qr-code-reader").style.display = "none";
+    document.getElementById("content").innerHTML = "";
+    document.getElementById("content").onclick = null;
 }
 
 async function switchCamera() {
