@@ -108,6 +108,32 @@ startForm.addEventListener("submit", (e) => {
     startChallenge(selectedChallengeID);
 })
 
+//countdown for the game
+let timeLeft = 30 * 60; //30 min in seconds
+let countdown = 0;
+
+function startCountdown() {
+
+    console.log("countdown started");
+
+    countdown = setInterval(function () {
+
+        timeLeft--;
+
+        let min = Math.floor(timeLeft / 60);
+        let sec = timeLeft % 60;
+
+        document.getElementById("time-left").textContent = "Time Left: " +
+            String(min) + ":" + String(sec).padStart(2, "0");
+
+        if (timeLeft <= 0) {
+            clearInterval(countdown);
+            gameOver();
+        }
+    }, 1000)
+}
+
+
 async function startChallenge(selectedChallengeID) {
 
     let url_start = "https://codecyprus.org/th/api/start?player=" + playerName + "&app=" +
@@ -122,6 +148,7 @@ async function startChallenge(selectedChallengeID) {
             session = treasureHuntGame.session;
             numOfQuestions = treasureHuntGame.numOfQuestions;
 
+            startCountdown(); //start countdown for the game
             locationUpdate(); // start sending the location
             await getQuestion();
         }
@@ -452,6 +479,8 @@ async function gameOver() {
 
     //stop sending the location
     clearInterval(locationTimer);
+    //stop the countdown
+    clearInterval(countdown);
 
     //get the final score from the server
     await getScore();
