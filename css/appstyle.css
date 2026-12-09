@@ -845,3 +845,27 @@ h3 {
         top: 80px;
     }
 }
+
+/* ======== ANSWER FEEDBACK ======== */
+.answer-correct,
+.answer-correct:hover,
+.answer-correct:focus {
+    border-color: #2ecc71 !important;
+    box-shadow: 0 0 0 4px #2ecc71, 0 0 18px rgba(46, 204, 113, 0.7) !important;
+}
+
+.answer-wrong,
+.answer-wrong:hover,
+.answer-wrong:focus {
+    border-color: #e74c3c !important;
+    background: #e74c3c !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 4px #e74c3c, 0 0 18px rgba(231, 76, 60, 0.7) !important;
+    animation: answer-shake 0.4s;
+}
+
+@keyframes answer-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}

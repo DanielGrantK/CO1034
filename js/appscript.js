@@ -252,52 +252,83 @@ async function getQuestion() {
 
 //submit answer for different question types
 // ========= BOOLEAN ========= //
-document.getElementById("bool-option-true").addEventListener("click", () => {
+document.getElementById("bool-option-true").addEventListener("click", (e) => {
     treasureHuntAnswer = true;
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
-document.getElementById("bool-option-false").addEventListener("click", () => {
+document.getElementById("bool-option-false").addEventListener("click", (e) => {
     treasureHuntAnswer = false;
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
 
 // ========= MCQ ========= //
-document.getElementById("mcq-option-a").addEventListener("click", () => {
+document.getElementById("mcq-option-a").addEventListener("click", (e) => {
     treasureHuntAnswer = "A";
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
-document.getElementById("mcq-option-b").addEventListener("click", () => {
+document.getElementById("mcq-option-b").addEventListener("click", (e) => {
     treasureHuntAnswer = "B";
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
-document.getElementById("mcq-option-c").addEventListener("click", () => {
+document.getElementById("mcq-option-c").addEventListener("click", (e) => {
     treasureHuntAnswer = "C";
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
-document.getElementById("mcq-option-d").addEventListener("click", () => {
+document.getElementById("mcq-option-d").addEventListener("click", (e) => {
     treasureHuntAnswer = "D";
-    getAnswer();
+    getAnswer(e.currentTarget);
 })
 
 // ========= INTEGER, NUMERIC & TEXT ========= //
+// for typed answers the input field gets the coloured outline
 document.getElementById("submitINTEGER").addEventListener("click", (e) => {
     e.preventDefault();
     treasureHuntAnswer = document.getElementById("answerINTEGER").value;
-    getAnswer();
+    getAnswer(document.getElementById("answerINTEGER"));
 })
 document.getElementById("submitNUMERIC").addEventListener("click", (e) => {
     e.preventDefault();
     treasureHuntAnswer = document.getElementById("answerNUMERIC").value;
-    getAnswer();
+    getAnswer(document.getElementById("answerNUMERIC"));
 })
 document.getElementById("submitTEXT").addEventListener("click", (e) => {
     e.preventDefault();
     treasureHuntAnswer = document.getElementById("answerTEXT").value.toLowerCase();
-    getAnswer();
+    getAnswer(document.getElementById("answerTEXT"));
 })
 
+//how long the green / red outline stays on the answer
+const ANSWER_FEEDBACK_TIME = 1200;
+//true while the outline is shown, so the player can't click again
+let answerInProgress = false;
+
+//show the result on the chosen answer: green outline = correct, red = wrong
+function showAnswerFeedback(answerElement, isCorrect) {
+    return new Promise((resolve) => {
+        if (!answerElement) {
+            resolve();
+            return;
+        }
+        answerElement.classList.add(isCorrect ? "answer-correct" : "answer-wrong");
+        answerElement.blur(); //remove focus/hover style so the colour is visible
+        setTimeout(() => {
+            answerElement.classList.remove("answer-correct", "answer-wrong");
+            //clear typed answers
+            if (answerElement.tagName === "INPUT") {
+                answerElement.value = "";
+            }
+            resolve();
+        }, ANSWER_FEEDBACK_TIME);
+    });
+}
+
 //answer from API
-async function getAnswer() {
+async function getAnswer(answerElement) {
+
+    if (answerInProgress) {
+        return;
+    }
+    answerInProgress = true;
 
     console.log("get answer started");
 
@@ -310,16 +341,16 @@ async function getAnswer() {
 
         if (treasureHuntAnswer.status === "OK") {
 
-            if (treasureHuntAnswer.correct === true) {
-                //correct answer
-                window.alert("Correct!");
+            //correct = green outline, wrong = red highlight
+            await showAnswerFeedback(answerElement, treasureHuntAnswer.correct === true);
+
+            if (treasureHuntAnswer.correct === false && canBeSkipped === true) {
+                //wrong answer: no second try, move on to the next question
+                await skipQuestion();
             }
             else {
-                //wrong answer
-                window.alert("The answer is wrong");
+                await getQuestion();
             }
-
-            await getQuestion();
         }
         else {
             console.log("Error: ", treasureHuntAnswer.errorMessages);
@@ -329,6 +360,9 @@ async function getAnswer() {
     }
     catch (error) {
         console.log("Error: ", error);
+    }
+    finally {
+        answerInProgress = false;
     }
 }
 
