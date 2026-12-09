@@ -344,13 +344,7 @@ async function getAnswer(answerElement) {
             //correct = green outline, wrong = red highlight
             await showAnswerFeedback(answerElement, treasureHuntAnswer.correct === true);
 
-            if (treasureHuntAnswer.correct === false && canBeSkipped === true) {
-                //wrong answer: no second try, move on to the next question
-                await skipQuestion();
-            }
-            else {
-                await getQuestion();
-            }
+            await getQuestion();
         }
         else {
             console.log("Error: ", treasureHuntAnswer.errorMessages);
