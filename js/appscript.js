@@ -44,6 +44,30 @@ let latitude = 0;
 let locationDenied = false;
 let locationTimer = 0;
 
+// Cookies
+function setCookie(cookieName, cookieValue, expireDays) {
+    let date = new Date();
+    date.setTime(date.getTime() + (expireDays * 24 * 60 * 60 * 1000));
+    let expires = "expires=" + date.toUTCString();
+    document.cookie = cookieName + "=" + cookieValue + ";" + expires + ";path=/";
+}
+
+function getCookie(cookieName) {
+    let name = cookieName + "=";
+    let decodedCookie = decodeURIComponent(document.cookie);
+    let cookies = decodedCookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let c = cookies[i];
+        while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+        }
+        if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+        }
+    }
+    return "";
+}
+
 function getChallenges() {
     fetch("https://codecyprus.org/th/api/list")
         .then(response => response.json()) //Parse JSON text to JavaScript object
@@ -97,8 +121,6 @@ function getChallenges() {
         });
 }
 
-getChallenges();
-
 //save the player name
 let startForm = document.getElementById("start-form");
 startForm.addEventListener("submit", (e) => {
@@ -147,6 +169,11 @@ async function startChallenge(selectedChallengeID) {
 
             session = treasureHuntGame.session;
             numOfQuestions = treasureHuntGame.numOfQuestions;
+
+            //save the game in cookies for 1 hour (1/24 of a day)
+            setCookie("session", session, 1/24);
+            setCookie("playerName", playerName, 1/24);
+            setCookie("gameEnd", Date.now() + timeLeft * 1000, 1/24);
 
             startCountdown(); //start countdown for the game
             locationUpdate(); // start sending the location
@@ -206,6 +233,7 @@ async function getQuestion() {
 
             //question number
             currentQuestionIndex = treasureHuntQuestion.currentQuestionIndex;
+            numOfQuestions = treasureHuntQuestion.numOfQuestions;
             let questionsLeft = document.getElementById("questions-left");
             questionsLeft.textContent = (currentQuestionIndex + 1) + " of " + numOfQuestions + " Questions";
 
@@ -242,6 +270,12 @@ async function getQuestion() {
             console.log("Error: ", treasureHuntQuestion.errorMessages);
             document.getElementById("error-message-text").textContent = treasureHuntQuestion.errorMessages;
             document.getElementById("error-alert").style.display = "block";
+            
+            // when session does not work anymore it will be deleted, so the next reload shows the hunt list 
+            setCookie("session", "", -1);
+            setCookie("playerName", "", -1);
+            setCookie("gameEnd", "", -1);
+            setCookie("locationDenied", "", -1);
         }
 
     }
@@ -396,6 +430,22 @@ async function skipQuestion() {
     }
 }
 
+//restart the game, forget the saved game and start like a new player
+document.getElementById("restart-button").addEventListener("click", () => {
+
+    let sure = confirm("Restart the game? Your progress will be lost and you will need a new name.");
+
+    if (sure === true) {
+        setCookie("session", "", -1);
+        setCookie("playerName", "", -1);
+        setCookie("gameEnd", "", -1);
+        setCookie("locationDenied", "", -1);
+
+        window.location.href = "app.html"; //reload the page from the start
+    }
+});
+
+
 //player score
 async function getScore() {
 
@@ -458,6 +508,7 @@ function locationError(error) {
     if (locationDenied === false) {
 
         locationDenied = true;
+        setCookie("locationDenied", "true", 1/24);
 
         if (requiresLocation === true) {
             blockLocationQuestion();
@@ -509,6 +560,12 @@ async function gameOver() {
     clearInterval(locationTimer);
     //stop the countdown
     clearInterval(countdown);
+
+    // after the game ends, saved game is wiped from the cookies
+    setCookie("session", "", -1);
+    setCookie("playerName", "", -1);
+    setCookie("gameEnd", "", -1);
+    setCookie("locationDenied", "", -1);
 
     //get the final score from the server
     await getScore();
@@ -701,4 +758,31 @@ window.onload = () => {
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('serviceWorker.js');
     }
+}
+
+//continue the game after the page reloads (if there is a saved session)
+let savedSession = getCookie("session");
+
+if (savedSession !== "") {
+    session = savedSession;
+    playerName = getCookie("playerName");
+
+    timeLeft = Math.floor((Number(getCookie("gameEnd")) - Date.now()) / 1000);
+
+    document.getElementById("hunt-list").style.display = "none";
+    document.getElementById("refresh").style.display = "none";
+
+    startCountdown();
+    
+    if(getCookie("locationDenied") === "true") {
+        locationDenied = true;
+    }
+    else {
+        locationUpdate();
+    }
+
+    getQuestion();
+}
+else {
+    getChallenges();
 }
