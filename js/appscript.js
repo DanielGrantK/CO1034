@@ -1,9 +1,7 @@
 //refresh the page with available treasure hunts
 const refreshButton = document.getElementById("refresh");
 refreshButton.addEventListener("click", function() {
-    const list = document.getElementById("hunts_list");
-    list.innerHTML = "";
-    getChallenges();
+    location.reload();
 });
 
 //hide error message
@@ -142,11 +140,12 @@ function startCountdown() {
 
         timeLeft--;
 
-        let min = Math.floor(timeLeft / 60);
+        let hour = Math.floor(timeLeft / 3600)
+        let min = Math.floor((timeLeft % 3600) / 60);
         let sec = timeLeft % 60;
 
-        document.getElementById("time-left").textContent = "Time Left: " +
-            String(min) + ":" + String(sec).padStart(2, "0");
+        document.getElementById("time-left").textContent = "Time Left: " + String(hour) + ":" +
+            String(min).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
 
         if (timeLeft <= 0) {
             clearInterval(countdown);
