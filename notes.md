@@ -14,7 +14,7 @@ Anastasija Lopatenoka: Developer
 Savvas Lemonaris: Marketing specialist
 Nayia Florou: Marketing specialist
 Ihor Sushchek: Secretary
-Raja Samad Ishtiaq: (Not given yet)
+Raja Samad Ishtiaq: Tester
 Ekesh Khaki: Developer
 <=======================================================>
 <=======================================================>
@@ -89,5 +89,12 @@ Nayia completed the Unit testing.
 Anastasija and Daniel recreated player's geolocation tracking.
 Anastasija recreated QR code reader, and added PWA.
 Ihor changed feedback from correct and wrong answer.
+
+<======================================================>
+
+<======= Meeting 10/12 Thursday =======>
+Daniel and Raja Samad are finishing up the testing part of the application.
+Final tests, bug seeking and crash tests before submission.
+Daniel added cookies and a restart button.
 
 <======================================================>

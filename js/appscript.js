@@ -169,10 +169,10 @@ async function startChallenge(selectedChallengeID) {
             session = treasureHuntGame.session;
             numOfQuestions = treasureHuntGame.numOfQuestions;
 
-            //save the game in cookies for 1 hour (1/24 of a day)
-            setCookie("session", session, 1/24);
-            setCookie("playerName", playerName, 1/24);
-            setCookie("gameEnd", Date.now() + timeLeft * 1000, 1/24);
+            //save the game in cookies for 2 hour (2/24 of a day)
+            setCookie("session", session, 2/24);
+            setCookie("playerName", playerName, 2/24);
+            setCookie("gameEnd", Date.now() + timeLeft * 1000, 2/24);
 
             startCountdown(); //start countdown for the game
             locationUpdate(); // start sending the location
@@ -507,7 +507,7 @@ function locationError(error) {
     if (locationDenied === false) {
 
         locationDenied = true;
-        setCookie("locationDenied", "true", 1/24);
+        setCookie("locationDenied", "true", 2/24);
 
         if (requiresLocation === true) {
             blockLocationQuestion();

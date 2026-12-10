@@ -168,6 +168,12 @@ body {
     border-left: 4px solid var(--main);
 }
 
+.dev-role {
+    font-size: 12px;
+    color: var(--gray);
+    margin-left: 6px;
+}
+
 /*======== STATS BAND ========*/
 
 .band {
