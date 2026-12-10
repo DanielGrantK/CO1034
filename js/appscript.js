@@ -131,7 +131,7 @@ startForm.addEventListener("submit", (e) => {
 })
 
 //countdown for the game
-let timeLeft = 30 * 60; //30 min in seconds
+let timeLeft = 120 * 60; //120 min in seconds
 let countdown = 0;
 
 function startCountdown() {

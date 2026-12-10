@@ -86,5 +86,8 @@ The end-of-game phrase was changed.
 
 <======= Meeting 07/12 Monday =======>
 Nayia completed the Unit testing.
+Anastasija and Daniel recreated player's geolocation tracking.
+Anastasija recreated QR code reader, and added PWA.
+Ihor changed feedback from correct and wrong answer.
 
 <======================================================>
