@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Plan</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 16px; max-width: 1000px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #888; padding: 4px 8px; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+
+<p><a href="test.html">Back to Testing</a></p>
+
+<h1>Test Plan: Lynx Trail</h1>
+
+<p>This plan covers verification (are we building the product right?) through unit, integration and system
+    testing, and validation (are we building the right product?) through user acceptance testing and a
+    heuristic evaluation.</p>
+
+<h2>1. Who is going to test the app?</h2>
+<table>
+    <tr><th>Role</th><th>Who</th><th>Responsibility</th></tr>
+    <tr>
+        <td>Quality Assurance (QA) lead</td>
+        <td>Nayia Florou</td>
+        <td>Owns this plan and the test pages. Runs the automated tests and the system test before every release,
+            records defects, re-tests fixes and decides whether a version can be released. Does not test her own code.</td>
+    </tr>
+    <tr>
+        <td>Developers</td>
+        <td>Daniel Kouvaros, Anastasija Lopatenoka, Savvas Lemonaris, Ihor Sushchek, Ekesh Khaki, Raja Samad Ishtiaq</td>
+        <td>Run <a href="AppTest.html">App Test</a> before every push and add a test case for every defect they fix.</td>
+    </tr>
+    <tr>
+        <td>End users</td>
+        <td>3 to 5 people outside Team B who have not seen the app</td>
+        <td>Carry out the <a href="UAT.html">User Acceptance Tests</a> on their own phones.</td>
+    </tr>
+    <tr>
+        <td>Evaluators</td>
+        <td>3 team members who did not write app.html</td>
+        <td>Carry out the <a href="heuristicEvaluation.html">heuristic evaluation</a> (two passes each).</td>
+    </tr>
+</table>
+
+<h2>2. What specific aspects will they test?</h2>
+
+<h3>Units</h3>
+<p>All units are in <code>js/appscript.js</code>. A unit is tested on its own by replacing the server with the
+    Test API (<code>https://codecyprus.org/th/test-api/</code>) or with a fixed reply (a stub). The test harness
+    that sets up the data and drives the unit is <a href="AppTest.html">AppTest.html</a>.</p>
+<table>
+    <tr><th>Unit</th><th>Code</th><th>Owner(s)</th><th>What is checked</th><th>Driven by</th></tr>
+    <tr><td>List of treasure hunts</td><td><code>getChallenges()</code>, Refresh</td><td>Nayia Florou</td>
+        <td>0, 1, 10 and 50 hunts; long list can be scrolled; refresh; future hunt cannot be started; no internet</td>
+        <td>Test API <code>/list?number-of-ths=N</code></td></tr>
+    <tr><td>Start</td><td>start form, <code>startChallenge()</code></td><td>Anastasija Lopatenoka</td>
+        <td>request parameters; every error reply is shown; name validation; special characters; game is saved in cookies</td>
+        <td>Test API <code>/start?player=…</code></td></tr>
+    <tr><td>Question</td><td><code>getQuestion()</code>, <code>startCountdown()</code></td><td>Anastasija Lopatenoka</td>
+        <td>the right input for BOOLEAN, MCQ, INTEGER, NUMERIC, TEXT; Skip shown only when allowed; progress; countdown; errors</td>
+        <td>Test API <code>/question?question-type=…</code></td></tr>
+    <tr><td>Answer</td><td>answer buttons and forms, <code>getAnswer()</code></td><td>Anastasija Lopatenoka, Daniel Kouvaros, Ihor Sushchek</td>
+        <td>green / red feedback for correct and wrong; expired reply; what is sent for each input; empty and invalid input; double tap</td>
+        <td>Test API <code>/answer?correct</code>, <code>?expired</code></td></tr>
+    <tr><td>Skip</td><td><code>skipQuestion()</code></td><td>Anastasija Lopatenoka</td>
+        <td>next question is loaded; skipping the last question ends the game</td><td>stub</td></tr>
+    <tr><td>Score</td><td><code>getScore()</code></td><td>Anastasija Lopatenoka</td>
+        <td>positive, zero and negative scores</td><td>Test API <code>/score?score=N</code></td></tr>
+    <tr><td>Resume and Restart</td><td><code>setCookie()</code>, <code>getCookie()</code>, Restart button</td><td>Daniel Kouvaros, Anastasija Lopatenoka</td>
+        <td>reload continues the same game and countdown; expired session; location refusal remembered; saved game deleted at the end; Restart asks first</td><td>stub</td></tr>
+    <tr><td>Location</td><td><code>getLocation()</code>, <code>locationUpdate()</code></td><td>Daniel Kouvaros, Anastasija Lopatenoka, Ekesh Khaki</td>
+        <td>location is sent; location denied on a location question and on a normal question</td><td>stub</td></tr>
+    <tr><td>Leaderboard and end of game</td><td><code>gameOver()</code>, <code>getLeaderboard()</code></td><td>Ihor Sushchek, Daniel Kouvaros</td>
+        <td>0, 5 and 10 players; request parameters; current player highlighted; final score; play again</td>
+        <td>Test API <code>/leaderboard?size=N</code></td></tr>
+    <tr><td>QR code reader</td><td><code>qrReader()</code>, <code>switchCamera()</code></td><td>Savvas Lemonaris, Anastasija Lopatenoka</td>
+        <td>opens the camera, reads a code, switches camera, closes</td><td>manual, on a phone (needs a camera)</td></tr>
+    <tr><td>Landing page</td><td><code>index.html</code></td><td>Daniel Kouvaros</td>
+        <td>links work; layout at phone, tablet and laptop widths</td><td>manual</td></tr>
+</table>
+<p>The Test API itself is checked by <a href="ListTreasureHuntsTest.html">List Treasure Hunts Test</a>,
+    <a href="LeaderboardTest.html">Leaderboard Test</a> and <a href="ScoreTest.html">Score Test</a>.</p>
+
+<h3>Choosing the test data</h3>
+<p>For every input we test one value from each partition and the values on the boundaries.</p>
+<table>
+    <tr><th>Input</th><th>Valid</th><th>Boundary</th><th>Invalid</th></tr>
+    <tr><td>Number of hunts in the list</td><td>10</td><td>0, 1, 50</td><td>list cannot be loaded</td></tr>
+    <tr><td>Player name</td><td>Tester</td><td>1 character; name with spaces and &amp; # +</td><td>empty; spaces only; name already in use</td></tr>
+    <tr><td>Integer answer</td><td>42</td><td>0, -1</td><td>empty, 3.5, abc</td></tr>
+    <tr><td>Numeric answer</td><td>3.14</td><td>0, -0.5</td><td>empty, abc</td></tr>
+    <tr><td>Text answer</td><td>nicosia</td><td>upper case; text with &amp; + #</td><td>empty</td></tr>
+    <tr><td>Score</td><td>42</td><td>0</td><td>-22 (negative is valid for the server and must display)</td></tr>
+    <tr><td>Leaderboard size</td><td>5</td><td>0, 10</td><td>player outside the top 10</td></tr>
+</table>
+
+<h3>Integration testing</h3>
+<p>When the units pass on their own they are joined and tested against the real API with one full game on the
+    "Sample treasure hunt": list → select → start → answer one question of every type → skip → location question
+    → final score → leaderboard. We check that the session from <code>/start</code> is used by every later call and
+    that the score on screen matches <code>/score</code> after every answer.</p>
+
+<h3>System testing</h3>
+<table>
+    <tr><th>Aspect</th><th>Check</th></tr>
+    <tr><td>Browsers</td><td>Chrome and Firefox on Android, Safari on iPhone, Chrome on a laptop</td></tr>
+    <tr><td>Screen sizes</td><td>375 px phone, 768 px tablet, 1280 px laptop; no horizontal scrolling</td></tr>
+    <tr><td>Location</td><td>allowed and denied, outdoors on a real phone</td></tr>
+    <tr><td>Camera</td><td>QR reader with front and back camera; camera permission denied</td></tr>
+    <tr><td>Reliability</td><td>reload the page, lock the phone, lose the connection in the middle of a game</td></tr>
+    <tr><td>Installed app (PWA)</td><td>add to home screen; after an update the new version is loaded, not the cached one</td></tr>
+    <tr><td>Console</td><td>no errors in the browser console during a full game</td></tr>
+</table>
+
+<h2>3. When will they do the testing?</h2>
+<table>
+    <tr><th>Testing</th><th>When</th><th>By</th></tr>
+    <tr><td>Unit tests (App Test)</td><td>before every push to <code>main</code>; all rows must pass</td><td>the developer</td></tr>
+    <tr><td>Integration test</td><td>after every push that changes <code>js/appscript.js</code></td><td>QA lead</td></tr>
+    <tr><td>System test</td><td>every Monday before the team meeting, and on the release candidate</td><td>QA lead</td></tr>
+    <tr><td>Heuristic evaluation</td><td>once on the first complete version and once on the release candidate</td><td>evaluators</td></tr>
+    <tr><td>User acceptance tests</td><td>on the release candidate, at least one week before the submission deadline</td><td>end users, observed by the QA lead</td></tr>
+</table>
+
+<h2>4. How will the results be recorded?</h2>
+<ul>
+    <li>Automated results: the table in <a href="AppTest.html">App Test</a> (expected, actual, pass or fail for each test case).
+        The QA lead writes the total (passed / failed) and the date in the meeting notes (<code>notes.md</code>).</li>
+    <li>User acceptance results: the Results table in <a href="UAT.html">UAT.html</a> (test number, tested by, role, date/time, pass/fail, notes).</li>
+    <li>Usability problems: the pro-forma in <a href="heuristicEvaluation.html">heuristicEvaluation.html</a>, each with a heuristic and a severity rating from 0 to 4.</li>
+</ul>
+
+<h2>5. What happens when a defect (bug) is discovered?</h2>
+<ol>
+    <li>The person who found it opens an issue in the GitHub repository (DanielGrantK/CO1034) with: the steps to
+        reproduce it, the expected result, the actual result, the browser and device, a screenshot, and the number of the failed test.</li>
+    <li>The QA lead gives the issue a severity label: 1 cosmetic, 2 minor, 3 major, 4 catastrophe (the player cannot finish a hunt).</li>
+    <li>Severity 3 and 4 defects must be fixed before release. Severity 1 and 2 are fixed if time allows.</li>
+</ol>
+
+<h2>6. How is the defect allocated to the right person?</h2>
+<p>Every unit in the table in section 2 has one or more owners (the people who wrote it). The QA lead assigns the
+    issue to the first owner of the unit whose test failed; the other owners are added to the issue so they can help. If it is not clear which unit is at fault (a defect found in integration or system
+    testing), the issue is assigned to the team lead (Daniel Kouvaros), who investigates and re-assigns it.</p>
+
+<h2>7. How will re-testing of the code be triggered?</h2>
+<p>The whole team works directly on the <code>main</code> branch, so the trigger is a push to <code>main</code>.</p>
+<ol>
+    <li>The developer fixes the defect, adds a test case to <code>js/appTest.js</code> that fails without the fix,
+        and runs the whole of App Test before pushing.</li>
+    <li>The fix is pushed to <code>main</code> with a commit message that mentions the issue, and the developer
+        tells the QA lead in the team chat that it is ready.</li>
+    <li>The push is the trigger. The QA lead (not the developer) pulls <code>main</code> and runs the whole of
+        App Test again, not only the test that failed, to make sure nothing else broke (regression testing).</li>
+    <li>If everything passes, the issue is closed. If not, the issue is re-opened and goes back to the developer,
+        who fixes it with a new commit on <code>main</code>.</li>
+    <li>Defects found by users are re-tested with the same user acceptance test and a new row is added to the Results table.</li>
+</ol>
+
+</body>
+</html>

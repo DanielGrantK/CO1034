@@ -2,14 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Heuristic Evaluation</title>
 </head>
 <body>
 
+<p><a href="test.html">Back to Testing</a></p>
+
 <h1>Heuristic Evaluation</h1>
 
-<img src="images/heuristics.png" height="281" width="624"/></body>
+<img src="images/heuristics.png" height="281" width="624" alt="Nielsen's ten usability heuristics"/>
 
+<p>The app was evaluated against Nielsen's ten heuristics in two passes: the first to learn the interface, the
+    second to look for problems. The evaluation was done at phone size (375 px wide) on the "Sample treasure hunt",
+    together with the results of <a href="AppTest.html">App Test</a>. Each problem has a severity rating:
+    0 = not a usability problem, 1 = cosmetic, 2 = minor, 3 = major, 4 = usability catastrophe.
+    The table is ordered by severity.</p>
 
 <table border="1"><thead>
 <tr>
@@ -23,86 +31,199 @@
 </thead>
     <tbody>
     <tr>
-        <td>Being able to write the name of the player before the treasure hunt is selected</td>
-        <td>5</td>
-        <td>Go through the xyz.html, and address possible issues related to usability.</td>
-        <td>xyz.html</td>
-        <td>...</td>
-        <td>2</td>
+        <td>Skip takes 5 points immediately. There is no confirmation and no undo.</td>
+        <td>5. Error prevention</td>
+        <td>Skip a question</td>
+        <td>app.html, Skip button in the bottom bar</td>
+        <td>Pressed Skip on question 2; the score went from 0 to -5 and the next question appeared at once.</td>
+        <td>3 - Major</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>The Integer and Numeric boxes accept any text. "abc" is sent to the server and counted as a wrong answer, and a phone shows the letter keyboard instead of the number pad.</td>
+        <td>5. Error prevention</td>
+        <td>Answer an integer question</td>
+        <td>app.html, Integer and Numeric answer boxes</td>
+        <td>Typed abc into an integer question and pressed Submit; the box turned red like any other wrong answer.</td>
+        <td>3 - Major</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>Names and answers containing &amp;, # or + are cut short or changed: "Tom &amp; Jerry #1" is registered as "Tom".</td>
+        <td>5. Error prevention</td>
+        <td>Start a hunt with a team name</td>
+        <td>app.html, name form and text answers</td>
+        <td>App Test, cases "Player name with special characters" and "Text answer with special characters".</td>
+        <td>3 - Major</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>When the internet connection fails nothing is shown: the list of hunts stays empty, or pressing Start or Submit seems to do nothing.</td>
+        <td>9. Help users recognize, diagnose, and recover from errors</td>
+        <td>Open the app with a bad connection</td>
+        <td>app.html, list of hunts and every request</td>
+        <td>App Test, case "List cannot be loaded"; the error is only written to the browser console.</td>
+        <td>3 - Major</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>A location question that cannot be skipped tells the player to "allow location access and reload the page", but after the reload the app remembers the refusal for two hours and does not ask for the location again, so the question stays blocked.</td>
+        <td>9. Help users recognize, diagnose, and recover from errors</td>
+        <td>Answer a location question with location off</td>
+        <td>app.html, error message</td>
+        <td>Read blockLocationQuestion() and the resume code at the end of js/appscript.js (the locationDenied cookie skips locationUpdate()). App Test, case "Location refusal is remembered after a reload".</td>
+        <td>3 - Major</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>After an answer the only feedback is a green outline or a red highlight for about one second. There is no text, so it depends on colour alone, and it does not say how many points were won or lost.</td>
+        <td>1. Visibility of system status</td>
+        <td>Answer a question</td>
+        <td>app.html, feedback after an answer</td>
+        <td>App Test, cases "Test API correct answer" and "Test API wrong answer": only the classes answer-correct / answer-wrong are added for 1.2 seconds. The player has to compare the score before and after.</td>
+        <td>2 - Minor</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>When a saved game can no longer be continued (the session has expired), the error message is shown and after OK the page is empty: no list of hunts and no Refresh button. The player has to reload by hand.</td>
+        <td>9. Help users recognize, diagnose, and recover from errors</td>
+        <td>Come back to an old game</td>
+        <td>app.html, after the error message</td>
+        <td>App Test, case "After such an error the player can get back to the list of hunts".</td>
+        <td>2 - Minor</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>Pressing Submit with an empty box shows the server's text "Missing or empty parameter: answer".</td>
+        <td>9. Help users recognize, diagnose, and recover from errors</td>
+        <td>Submit an answer</td>
+        <td>app.html, error message</td>
+        <td>Pressed Submit without typing anything. The message uses technical words and does not say what to do.</td>
+        <td>2 - Minor</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>A hunt that has not started looks exactly like one that can be played; the player only finds out after tapping it.</td>
+        <td>1. Visibility of system status</td>
+        <td>Choose a treasure hunt</td>
+        <td>app.html, list of hunts</td>
+        <td>"A future treasure hunt" has the same button as "Sample treasure hunt" and shows no start date.</td>
+        <td>2 - Minor</td>
     </tr>
     <tr>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
-        <td></td>
+        <td>When there are no treasure hunts the screen shows only the heading and a Refresh button.</td>
+        <td>1. Visibility of system status</td>
+        <td>Choose a treasure hunt</td>
+        <td>app.html, list of hunts</td>
+        <td>App Test, case "No treasure hunts available": empty list, no message.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>There is no way back from the name form to the list of hunts.</td>
+        <td>3. User control and freedom</td>
+        <td>Choose a different treasure hunt</td>
+        <td>app.html, name form</td>
+        <td>Selected a hunt by mistake; the only ways out are the logo (which leaves the app) or reloading the page.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The leaderboard is only shown at the end, lists only the top 10 and does not show the player's own position when they are outside the top 10.</td>
+        <td>1. Visibility of system status</td>
+        <td>Check my position</td>
+        <td>app.html, end-of-game screen</td>
+        <td>Finished the sample hunt with -10 points; my name was not in the list. There is no leaderboard link during the game.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The Help text says every correct answer gives 10 points, a wrong one loses 3 and a skip loses 5, but the scores are set per question (the first sample question gives 0 for everything).</td>
+        <td>10. Help and documentation</td>
+        <td>Find out how scoring works</td>
+        <td>app.html, Help Center</td>
+        <td>Compared the Help text with the scores sent by the server for each sample question.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The Help Center does not explain the QR code button, location questions, the 2-hour limit or the leaderboard.</td>
+        <td>10. Help and documentation</td>
+        <td>Find out how to play</td>
+        <td>app.html, Help Center</td>
+        <td>Opened Help during the game; it has three short entries only.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The QR code button is a small picture with no text, and the scanned content is only displayed; it is not placed into the answer box.</td>
+        <td>6. Recognition rather than recall</td>
+        <td>Scan a QR code</td>
+        <td>app.html, header and QR reader</td>
+        <td>Looked at the header on a 375 px wide phone screen and read qrReader() in js/appscript.js. The reader itself was not tried with a camera.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The "Location is off" message appears on top of the first question as soon as the game starts and covers the answer box until OK is pressed.</td>
+        <td>8. Aesthetic and minimalist design</td>
+        <td>Start a hunt with location off</td>
+        <td>app.html, first question</td>
+        <td>Started the sample hunt with location denied; the first question does not need a location.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>When the 2 hours run out the app says "Hunt complete!" instead of saying that the time is up. The limit is fixed in the code and not taken from the selected hunt.</td>
+        <td>2. Match between system and the real world</td>
+        <td>Run out of time</td>
+        <td>app.html, countdown and end-of-game screen</td>
+        <td>Read startCountdown() and gameOver() in js/appscript.js; not observed in a full 2-hour game.</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The "Sign up" button only scrolls to the "Ready to start?" section; there is no sign-up.</td>
+        <td>2. Match between system and the real world</td>
+        <td>Sign up</td>
+        <td>index.html, header</td>
+        <td>Checked where the button leads (#start).</td>
+        <td>2 - Minor</td>
+    </tr>
+    <tr>
+        <td>The time left is empty for the first second of the game.</td>
+        <td>1. Visibility of system status</td>
+        <td>Start a hunt</td>
+        <td>app.html, bottom bar</td>
+        <td>App Test, case "Time left is visible as soon as the question appears".</td>
+        <td>1 - Cosmetic</td>
+    </tr>
+    <tr>
+        <td>The instructions use programming words: "Enter an Integer", "Enter a Numeric Value", box hints "Integer" and "Numeric", and "Choose One of Four?" as a question.</td>
+        <td>2. Match between system and the real world</td>
+        <td>Answer a question</td>
+        <td>app.html, text above each answer</td>
+        <td>Read the screen as a player who is not a programmer.</td>
+        <td>1 - Cosmetic</td>
+    </tr>
+    <tr>
+        <td>The browser tab is called "APP" while the landing page and the installed app are called "Lynx Trail".</td>
+        <td>4. Consistency and standards</td>
+        <td>Find the app among open tabs</td>
+        <td>app.html, page title</td>
+        <td>Compared the titles of index.html, app.html and manifest.json.</td>
+        <td>1 - Cosmetic</td>
+    </tr>
+    <tr>
+        <td>The Help text has spelling and wording mistakes: "loose" for "lose", "How score is adjusted?", "move to the next Treasure Hunt".</td>
+        <td>2. Match between system and the real world</td>
+        <td>Read the help</td>
+        <td>app.html, Help Center</td>
+        <td>Read the Help Center text.</td>
+        <td>1 - Cosmetic</td>
+    </tr>
+    <tr>
+        <td>The QR and Help buttons are about 36 px high, smaller than the 44 px recommended for touch.</td>
+        <td>5. Error prevention</td>
+        <td>Open Help on a phone</td>
+        <td>app.html, header</td>
+        <td>Measured the buttons at 375 px width: 53 x 35 and 62 x 36 px.</td>
+        <td>1 - Cosmetic</td>
+    </tr>
+    <tr>
+        <td>The landing page shows "1k+ Users", "100k Hunts done" and "4.8 Rating", which are not real figures.</td>
+        <td>2. Match between system and the real world</td>
+        <td>Read about the app</td>
+        <td>index.html, band below the first block</td>
+        <td>Read the landing page.</td>
+        <td>1 - Cosmetic</td>
     </tr>
     </tbody>
 </table>
 
+</body>
 </html>

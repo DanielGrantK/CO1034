@@ -6,7 +6,15 @@
 </head>
 <body>
 
+<p><a href="test.html">Back to Testing</a></p>
+
 <h1>User Acceptance Testing</h1>
+
+<p><b>Participants:</b> 3 to 5 end users from outside Team B who have not seen the app. The QA lead writes the
+    test scripts, hands each user a phone with the landing page open and observes.<br/>
+    <b>Methodology:</b> the user is given the tasks below one at a time and is asked to think aloud. The
+    observer does not help. A test passes only when the user completes it without assistance. Each user's
+    result for each test is one row of the Results table.</p>
 
 <table border="1"><thead>
 <tr>
@@ -18,24 +26,71 @@
     <tbody>
     <tr>
         <td>1</td>
-        <td>UI Test</td>
-        <td>The available treasure hunts can be seen in the UI.</td>
+        <td>Functionality</td>
+        <td>Open the app from the landing page and say which treasure hunts can be played right now. Pass: the user names the available hunt and knows the other one has not started.</td>
     </tr>
     <tr>
         <td>2</td>
         <td>Functionality</td>
-        <td>When the submit answer button is clicked, the answer is sent to the API and a response is received.</td>
+        <td>Choose a treasure hunt, enter a player name and start. Pass: the first question appears.</td>
     </tr>
     <tr>
         <td>3</td>
+        <td>Error handling</td>
+        <td>Try to start with an empty name, then with a name that is already in use. Pass: the user understands each message and starts with another name without help.</td>
+    </tr>
+    <tr>
+        <td>4</td>
+        <td>UI Test</td>
+        <td>Answer one question of each type (true/false, multiple choice, integer, numeric, text). Pass: the user uses the right buttons or box every time without asking how.</td>
+    </tr>
+    <tr>
+        <td>5</td>
+        <td>Functionality</td>
+        <td>Give one wrong and one correct answer. Pass: the user can say which was which and how the score changed.</td>
+    </tr>
+    <tr>
+        <td>6</td>
+        <td>Usability</td>
+        <td>Skip a question. Pass: before skipping, the user knew that points would be lost.</td>
+    </tr>
+    <tr>
+        <td>7</td>
+        <td>Functionality</td>
+        <td>Answer a question that needs the player's location, with location allowed. Pass: the answer is accepted.</td>
+    </tr>
+    <tr>
+        <td>8</td>
+        <td>Functionality</td>
+        <td>Open the QR code reader, scan a printed code and close the reader. Pass: the content of the code is shown and the game continues.</td>
+    </tr>
+    <tr>
+        <td>9</td>
+        <td>Usability</td>
+        <td>During the game, say what the score is, how much time is left and how many questions remain. Pass: answered within 5 seconds without leaving the screen.</td>
+    </tr>
+    <tr>
+        <td>10</td>
+        <td>Reliability</td>
+        <td>Reload the page (or follow a link inside a question) in the middle of a game. Pass: the user can continue the same game.</td>
+    </tr>
+    <tr>
+        <td>11</td>
+        <td>Functionality</td>
+        <td>Finish the hunt. Pass: the final score and the leaderboard are shown and the user can find their own name.</td>
+    </tr>
+    <tr>
+        <td>12</td>
         <td>Responsiveness</td>
-        <td>The landing page scales correctly based on the device screen size, and all elements are visible.</td>
+        <td>The landing page and the app scale correctly on the user's own phone. Pass: all elements are visible and there is no sideways scrolling.</td>
     </tr>
     </tbody>
 </table>
 
 
 <h2>Results</h2>
+
+<p>"Test case" is the row number, "Test no." is the number of the test in the table above.</p>
 
 <table border="1"><thead>
 <tr>
