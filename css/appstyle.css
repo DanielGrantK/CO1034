@@ -566,6 +566,11 @@ h3 {
     color: var(--main);
 }
 
+.leaderboard-position {
+    color: var(--main);
+    font-weight: 600;
+}
+
 .button-play-again { 
     display: inline-block;
     padding: 12px 28px;

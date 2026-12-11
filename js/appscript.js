@@ -586,11 +586,11 @@ async function gameOver() {
     await getLeaderboard();
 }
 
-//get the top 10 players from the server and show them
+//get the leaderboard, show the top 10 and the players place
 async function getLeaderboard() {
 
     let url_leaderboard = "https://codecyprus.org/th/api/leaderboard?session=" + session +
-        "&sorted&limit=10";
+        "&sorted";
 
     try {
         const response = await fetch(url_leaderboard);
@@ -601,20 +601,36 @@ async function getLeaderboard() {
             let list = document.getElementById("leaderboard-list");
             list.innerHTML = "";
 
-            //one line for every player
+            let myPosition = 0;
+            let myScore = 0;
+
             for (let i = 0; i < treasureHuntLeaderboard.leaderboard.length; i++) {
 
                 let entry = treasureHuntLeaderboard.leaderboard[i];
 
-                let listItem = document.createElement("li");
-                listItem.textContent = entry.player + " - " + entry.score;
-
-                //make the current player red if he is in the top 10 
                 if (entry.player === playerName) {
-                    listItem.classList.add("leaderboard-me");
+                    myPosition = i + 1;
+                    myScore = entry.score;
                 }
 
-                list.appendChild(listItem);
+                if (i < 10) {
+                    let listItem = document.createElement("li");
+                    listItem.textContent = entry.player + " - " + entry.score;
+
+                    if (entry.player === playerName) {
+                        listItem.classList.add("leaderboard-me");
+                    }
+
+                    list.appendChild(listItem);
+                }
+            }
+
+            let positionText = document.getElementById("leaderboard-position");
+            if (myPosition > 10) {
+                positionText.textContent = "Your place: " + myPosition + ". " + playerName + " - " + myScore;
+            }
+            else {
+                positionText.textContent = "";
             }
 
             //show the leaderboard section
